@@ -26,6 +26,8 @@ const { scam, legit } = results.bands;
 const { train, test } = results.rows;
 const scams = test.canadian.scam;
 const genuine = test.canadian.legit;
+const overlap = results.public_overlap;
+const untested = Object.entries(results.topics).filter(([, t]) => t.legit === 0).map(([topic]) => TOPICS[topic].toLowerCase());
 const chosen = METHODS.find(([kind]) => kind === results.chosen)![1];
 
 const drafts: { text: string; label: string }[] = parse(csv, { columns: true });
@@ -98,6 +100,11 @@ const [okSigns, scamSigns] = [signs("0"), signs("1")];
       An Unclear result is common, even for genuine messages.
     </p>
 
+    <p>
+      The public result is flattering too. {overlap.near_copies.n} of the {test.uci.scam} public test scams closely copy a training message.
+      On the other {overlap.others.n}, it rated {percent(overlap.others.value)} High.
+    </p>
+
     <h3>Real messages</h3>
     {!real && (
       <p class="status">
@@ -125,7 +132,7 @@ const [okSigns, scamSigns] = [signs("0"), signs("1")];
       <li>friendly first messages that don't ask for anything yet</li>
       <li>text inside images or QR codes</li>
       <li>languages other than English</li>
-      <li>long emails, because it learned mostly from short messages</li>
+      <li>messages over 80 words, because it learned from short ones. It never rates these Low</li>
       <li>new kinds of scams</li>
     </ul>
 
@@ -146,10 +153,14 @@ const [okSigns, scamSigns] = [signs("0"), signs("1")];
       In the Canadian test set, some topics had more scams than others, because messages about the same scenario stay together.
       Banks had {results.topics.banks.scams} of the {scams} scams and deliveries had {results.topics.delivery.scams === 0 ? "none" : results.topics.delivery.scams}.
     </p>
+    <p>
+      <strong>The false-alarm rate leaves gaps.</strong> The legitimate Canadian test messages included none about {untested.join(" or ")}.
+      In a later check with made-up notices, several genuine-style Interac e-Transfer messages were wrongly rated High.
+    </p>
 
     <h2>Your privacy</h2>
     <p>
-      The model arrives with the page, so checking a message needs no connection. The site also tells your browser to block the page from sending data out.
+      The model arrives with the page, so checking a message needs no connection. The site also tells your browser to block the page from connecting to other websites in the background.
       There are no cookies or analytics, and nothing you paste is saved. Our host, Vercel, can see that someone visited, but not what they pasted.
     </p>
   </article>

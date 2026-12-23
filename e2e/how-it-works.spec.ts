@@ -35,3 +35,7 @@ test("fits a phone and has no accessibility problems", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
+
+test("says which topics the false-alarm rate leaves out", async ({ page }) => {
+  await expect(page.getByText(/included none about jobs or banks and money|included none about banks and money or jobs/)).toBeVisible();
+});

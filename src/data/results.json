@@ -295,5 +295,19 @@
       "topic": "rentals",
       "text": "Our records show a balance of $75 on your account from December. Please contact the management office at 905-555-0136 if you think this is a mistake."
     }
-  ]
+  ],
+  "public_overlap": {
+    "near_copies": {
+      "value": 0.9523809523809523,
+      "low": 0.8420986468452026,
+      "high": 0.9868427513607937,
+      "n": 42
+    },
+    "others": {
+      "value": 0.6753246753246753,
+      "low": 0.5645787430085915,
+      "high": 0.7694077194067986,
+      "n": 77
+    }
+  }
 }
