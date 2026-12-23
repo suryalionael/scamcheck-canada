@@ -1,0 +1,30 @@
+{
+  "name": "scamcheck-canada",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "npm run build && node scripts/serve.mjs",
+    "test": "vitest run",
+    "typecheck": "astro check && tsc --noEmit",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "astro": "~7.4.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "csv-parse": "^7.0.3",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

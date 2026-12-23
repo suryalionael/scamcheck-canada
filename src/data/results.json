@@ -1,0 +1,313 @@
+{
+  "trained": "2026-12-23",
+  "seed": 550,
+  "chosen": "nb",
+  "cv": {
+    "lr": {
+      "setting": 10,
+      "weight": 20,
+      "recall": 0.6101694915254238,
+      "low": 0.1548493659249993,
+      "high": 0.8599196135731829
+    },
+    "nb": {
+      "setting": 1,
+      "weight": 20,
+      "recall": 0.6779661016949152,
+      "low": 3.2673829963858116e-06,
+      "high": 0.9999788052618959
+    }
+  },
+  "rows": {
+    "train": {
+      "canadian": {
+        "scam": 118,
+        "legit": 121
+      },
+      "uci": {
+        "scam": 479,
+        "legit": 3601
+      }
+    },
+    "test": {
+      "canadian": {
+        "scam": 32,
+        "legit": 29
+      },
+      "uci": {
+        "scam": 119,
+        "legit": 900
+      }
+    }
+  },
+  "sets": {
+    "canadian": {
+      "lr": {
+        "precision": {
+          "value": 0.9285714285714286,
+          "low": 0.6853073044604219,
+          "high": 0.9872781138877085,
+          "n": 14
+        },
+        "recall": {
+          "value": 0.40625,
+          "low": 0.255194024803138,
+          "high": 0.5774027342701177,
+          "n": 32
+        },
+        "fpr": {
+          "value": 0.034482758620689655,
+          "low": 0.006113056614032261,
+          "high": 0.1717589106470025,
+          "n": 29
+        }
+      },
+      "nb": {
+        "precision": {
+          "value": 0.9473684210526315,
+          "low": 0.7536078466345479,
+          "high": 0.99064824750947,
+          "n": 19
+        },
+        "recall": {
+          "value": 0.5625,
+          "low": 0.3932530203122613,
+          "high": 0.7183491403055682,
+          "n": 32
+        },
+        "fpr": {
+          "value": 0.034482758620689655,
+          "low": 0.006113056614032261,
+          "high": 0.1717589106470025,
+          "n": 29
+        }
+      },
+      "rule": {
+        "precision": {
+          "value": 0.5,
+          "low": 0.15003570882017148,
+          "high": 0.8499642911798285,
+          "n": 4
+        },
+        "recall": {
+          "value": 0.0625,
+          "low": 0.017310203195157234,
+          "high": 0.2014746724800358,
+          "n": 32
+        },
+        "fpr": {
+          "value": 0.06896551724137931,
+          "low": 0.019120864097994433,
+          "high": 0.21964947595851925,
+          "n": 29
+        }
+      }
+    },
+    "uci": {
+      "lr": {
+        "precision": {
+          "value": 0.989010989010989,
+          "low": 0.9403491964093862,
+          "high": 0.9980575786766521,
+          "n": 91
+        },
+        "recall": {
+          "value": 0.7563025210084033,
+          "low": 0.6719452129284095,
+          "high": 0.824629237420658,
+          "n": 119
+        },
+        "fpr": {
+          "value": 0.0011111111111111111,
+          "low": 0.00019616028177490627,
+          "high": 0.006266919089654778,
+          "n": 900
+        }
+      },
+      "nb": {
+        "precision": {
+          "value": 1.0,
+          "low": 0.9599171967079014,
+          "high": 1.0,
+          "n": 92
+        },
+        "recall": {
+          "value": 0.773109243697479,
+          "low": 0.6900126745342959,
+          "high": 0.8391240348540546,
+          "n": 119
+        },
+        "fpr": {
+          "value": 0.0,
+          "low": 4.336808689942018e-19,
+          "high": 0.004250302265352689,
+          "n": 900
+        }
+      },
+      "rule": {
+        "precision": {
+          "value": 1.0,
+          "low": 0.6456611570247934,
+          "high": 1.0,
+          "n": 7
+        },
+        "recall": {
+          "value": 0.058823529411764705,
+          "low": 0.02878294603515636,
+          "high": 0.11645775418366203,
+          "n": 119
+        },
+        "fpr": {
+          "value": 0.0,
+          "low": 4.336808689942018e-19,
+          "high": 0.004250302265352689,
+          "n": 900
+        }
+      }
+    }
+  },
+  "bands": {
+    "scam": {
+      "high": 18,
+      "unclear": 12,
+      "low": 2,
+      "not-enough": 0
+    },
+    "legit": {
+      "high": 1,
+      "unclear": 19,
+      "low": 9,
+      "not-enough": 0
+    }
+  },
+  "topics": {
+    "banks": {
+      "scams": 17,
+      "caught": 10,
+      "legit": 0,
+      "flagged": 0
+    },
+    "cra": {
+      "scams": 4,
+      "caught": 3,
+      "legit": 4,
+      "flagged": 0
+    },
+    "delivery": {
+      "scams": 0,
+      "caught": 0,
+      "legit": 3,
+      "flagged": 0
+    },
+    "immigration-tuition": {
+      "scams": 3,
+      "caught": 1,
+      "legit": 18,
+      "flagged": 0
+    },
+    "jobs": {
+      "scams": 4,
+      "caught": 2,
+      "legit": 0,
+      "flagged": 0
+    },
+    "rentals": {
+      "scams": 4,
+      "caught": 2,
+      "legit": 4,
+      "flagged": 1
+    }
+  },
+  "missed": [
+    {
+      "topic": "cra",
+      "band": "unclear",
+      "text": "This is Officer Daniel Clarke from the Canada Revenue Agency. There is a warrant for your arrest for tax evasion. Call 613-555-0142 immediately or police will come to your home."
+    },
+    {
+      "topic": "jobs",
+      "band": "unclear",
+      "text": "Dear candidate, your interview will be held on Telegram only. Add @hiring_desk_canada now. The position pays $45 an hour and training starts tonight."
+    },
+    {
+      "topic": "jobs",
+      "band": "unclear",
+      "text": "Hi, we saw your resume on a job site. Salary $6,000 a month working from home, two hours a day. Contact our HR manager on WhatsApp for immediate hiring."
+    },
+    {
+      "topic": "rentals",
+      "band": "unclear",
+      "text": "Hi, I saw your post in the international student housing group. I have a room for January. Pay half now and I'll share the address when you land."
+    },
+    {
+      "topic": "rentals",
+      "band": "low",
+      "text": "Room near Seneca, $600 all included. I'm at work until late so no viewing, but my cousin can meet you with the key after you send $600."
+    },
+    {
+      "topic": "banks",
+      "band": "unclear",
+      "text": "Hello, this is the fraud department at your bank. We are investigating an employee and need your help. Move your money to a safe account and do not tell the branch."
+    },
+    {
+      "topic": "banks",
+      "band": "low",
+      "text": "Your bank card has been used by criminals. A courier will come to your home tonight to pick up the card. Please write your PIN on the envelope."
+    },
+    {
+      "topic": "banks",
+      "band": "unclear",
+      "text": "I'm calling from the bank with the Canadian Anti-Fraud Centre. To catch the thief, transfer $3,000 to the account I give you. This case is confidential."
+    },
+    {
+      "topic": "banks",
+      "band": "unclear",
+      "text": "This is your bank's security team. To stop a $900 transfer, reply with the 6-digit code we just sent you."
+    },
+    {
+      "topic": "banks",
+      "band": "unclear",
+      "text": "Hi, I entered your number by mistake and my bank code went to your phone. Can you send it to me please? It's urgent."
+    },
+    {
+      "topic": "banks",
+      "band": "unclear",
+      "text": "Your debit card will stop working on Friday. Order the new card by confirming your card number, expiry date and PIN: http://card-renew.example"
+    },
+    {
+      "topic": "banks",
+      "band": "unclear",
+      "text": "Dear customer, we have upgraded our online security. All clients must validate their account today or lose access. Sign in here: http://bank-upgrade.example"
+    },
+    {
+      "topic": "immigration-tuition",
+      "band": "unclear",
+      "text": "I can pay your tuition with my company card and you get 15% off. Send me your student login and e-Transfer the rest after it shows as paid."
+    },
+    {
+      "topic": "immigration-tuition",
+      "band": "unclear",
+      "text": "Tuition help for international students. We pay the school first and you pay us only 80%. Contact us on WeChat, offer ends tonight."
+    }
+  ],
+  "false_alarms": [
+    {
+      "topic": "rentals",
+      "text": "Our records show a balance of $75 on your account from December. Please contact the management office at 905-555-0136 if you think this is a mistake."
+    }
+  ],
+  "public_overlap": {
+    "near_copies": {
+      "value": 0.9523809523809523,
+      "low": 0.8420986468452026,
+      "high": 0.9868427513607937,
+      "n": 42
+    },
+    "others": {
+      "value": 0.6753246753246753,
+      "low": 0.5645787430085915,
+      "high": 0.7694077194067986,
+      "n": 77
+    }
+  }
+}
