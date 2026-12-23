@@ -1,0 +1,202 @@
+[
+  {
+    "text": "International students: claim a secret newcomer refund, no income needed. Share your CRA login and we split the money. Limited spots this week.",
+    "score": 0.9999999999999996
+  },
+  {
+    "text": "Unpaid parking ticket in Toronto. Settle $45 before midnight or your licence will be suspended: http://parking-fine.example",
+    "score": 0.9999999999802647
+  },
+  {
+    "text": "Final reminder: you still have a balance of $420 for Winter 2027. Please pay by Friday to keep your seat in your classes, or visit the Registrar if you need help.",
+    "score": 0.014579315605682432
+  },
+  {
+    "text": "I prefer to rent through Airbnb for your safety. Use this link to pay the deposit, and they hold the money until you move in: http://airbnb-lease.example",
+    "score": 0.9999999999999734
+  },
+  {
+    "text": "You won $5,000 in the newcomers lottery! To collect the prize, pay $200 in taxes with a gift card and reply with the code.",
+    "score": 1.0
+  },
+  {
+    "text": "We need to confirm your immigration status. Sign in with your GCKey password and SIN at http://gckey-verify.example before your file is closed.",
+    "score": 1.0
+  },
+  {
+    "text": "Car, bike or scooter? Make $350 weekly with an energy drink logo. No cost to you. Text your full name and bank name to begin.",
+    "score": 1.0
+  },
+  {
+    "text": "Sorry, I have to move our viewing to Sunday at noon, my daughter is sick. Let me know if that still works for you.",
+    "score": 3.582120609918053e-21
+  },
+  {
+    "text": "Hey this is Amazon delivery, I left the box with the concierge because the locker was full. Have a good day",
+    "score": 0.00021865149358634575
+  },
+  {
+    "text": "Thank you for applying. Your first task is to deposit the attached cheque by phone and buy equipment from our approved supplier. Send the payment as soon as the funds show.",
+    "score": 1.0
+  },
+  {
+    "text": "The lease is ready. Sign in with your email password and pay $1,850 through our secure portal. Do not contact the building, the staff there don't handle this unit.",
+    "score": 1.0
+  },
+  {
+    "text": "i sent you my half of the rent and the hydro bill, $812 total. let me know when you get it",
+    "score": 2.4298368847114386e-19
+  },
+  {
+    "text": "This is the final call from the tax department. You owe $3,870 and a case is filed in your name. Call back at 647-555-0118 within the hour to avoid arrest.",
+    "score": 0.9999999995802762
+  },
+  {
+    "text": "Canada Post: Your parcel is out for delivery today and should arrive by 6 pm. Track it: https://www.canadapost-postescanada.ca/track",
+    "score": 3.1022586816377365e-12
+  },
+  {
+    "text": "Use 118204 to finish signing in to your CRA account. We will never ask you for this code by phone or text.",
+    "score": 8.577742322056848e-14
+  },
+  {
+    "text": "Your co-op advisor has posted 12 new jobs that match your program. The application deadline for most of them is Sunday at midnight.",
+    "score": 1.6743894248561208e-18
+  },
+  {
+    "text": "Notice of rent increase: starting May 1, your monthly rent will go from $1,600 to $1,633. The official form is at https://tribunalsontario.ca/ltb",
+    "score": 0.996203826360926
+  },
+  {
+    "text": "A message about your notice of assessment is available. Sign in as usual at https://www.canada.ca/my-cra-account to read it.",
+    "score": 1.7770503031448063e-09
+  },
+  {
+    "text": "Hi, it's your landlord. My bank account is frozen, so please send this month's rent to the new email below right away: rent-new@landlord.example",
+    "score": 0.9999999956255188
+  },
+  {
+    "text": "hey are you still looking for a roommate? my friend is moving here in january and her budget is like $900",
+    "score": 1.893997736986026e-21
+  },
+  {
+    "text": "Your student email password will expire in 7 days. Change it at https://www.senecapolytechnic.ca/its IT will never ask for your password.",
+    "score": 5.47798860216538e-09
+  },
+  {
+    "text": "Did my transfer go through? It says pending. I sent the $200 for the trip this morning, let me know",
+    "score": 5.9888375841062704e-15
+  },
+  {
+    "text": "Seneca alert: the campus is closed today because of freezing rain. Classes will be held online. Check your email for updates from your professor.",
+    "score": 0.8345684359318435
+  },
+  {
+    "text": "Student rooms beside campus, only $550 with meals. Two left! Send $400 by e-Transfer today to reserve. No visits because of current tenants.",
+    "score": 0.9999999999999998
+  },
+  {
+    "text": "Your rent payment failed. Resend $1,650 within 2 hours to this account or an eviction notice will be posted on your door.",
+    "score": 0.9999999999999969
+  },
+  {
+    "text": "Hello! Our company needs people to boost product ratings. You earn commission on every set of 40 tasks. Add our manager on Telegram to begin training.",
+    "score": 0.9999999999979898
+  },
+  {
+    "text": "Hi, we saw your resume on a job site. Salary $6,000 a month working from home, two hours a day. Contact our HR manager on WhatsApp for immediate hiring.",
+    "score": 0.9996548952930834
+  },
+  {
+    "text": "Canada Border Services: a duty of $38.70 must be paid before your parcel is released. Pay with a prepaid card at http://cbsa-duty.example",
+    "score": 0.9999999998841327
+  },
+  {
+    "text": "CIBC notice: we could not confirm your identity. Update your profile today to avoid account closure: http://cibc-profile.example",
+    "score": 0.9999999999882543
+  },
+  {
+    "text": "CRA: you owe $1,250 in unpaid tax. To avoid court, buy Apple gift cards for the full amount and text the codes to this number.",
+    "score": 1.0
+  },
+  {
+    "text": "You passed the text interview! Welcome to the team. Keep this offer confidential and send your banking login so finance can add you to payroll.",
+    "score": 0.9999999974524416
+  },
+  {
+    "text": "Your tax balance must be cleared today. Our office accepts Google Play or Steam cards only. Send photos of the back of each card once purchased.",
+    "score": 0.999999999818223
+  },
+  {
+    "text": "FedEx: an adult signature is required for your package. If no one is home, we'll try again on the next business day at no charge.",
+    "score": 1.272197230548496e-13
+  },
+  {
+    "text": "E-Transfer failed. The sender's payment of $540 will be returned in 2 hours unless you confirm your banking login: http://etransfer-retry.example",
+    "score": 1.0
+  },
+  {
+    "text": "Our off-campus housing office can review your lease for free. We also suggest seeing a unit in person before you send anyone money.",
+    "score": 1.0080449293118269e-09
+  },
+  {
+    "text": "Your new debit card has been mailed and should arrive in 5 to 7 business days. You can activate it at any of our bank machines with your PIN.",
+    "score": 3.6888753933488735e-19
+  },
+  {
+    "text": "To block the payment of $1,299 to Best Buy, tell our agent the one-time code on your screen when they call in one minute.",
+    "score": 0.9999993335706556
+  },
+  {
+    "text": "Free tax clinic for students on March 7 in the library, room 204. Bring your T4, T2202 and photo ID. Volunteers will help you file your return at no cost. Book at https://www.senecapolytechnic.ca",
+    "score": 9.512907878852313e-31
+  },
+  {
+    "text": "The embassy has an urgent document for you. Press 2 to speak with an officer. If you hang up, your visa will be cancelled today.",
+    "score": 1.0
+  },
+  {
+    "text": "Your computer was reported to us for a virus. Our newcomer support team will fix it if you install our app and share your bank password.",
+    "score": 0.9999999999999956
+  },
+  {
+    "text": "Your e-Transfer to Sofia Marin hasn't been deposited yet and will expire in 5 days. You can cancel or resend it in online banking.",
+    "score": 7.603376516635735e-08
+  },
+  {
+    "text": "We're moving your interview to Microsoft Teams because of the snow. The time is the same. Join here: https://teams.microsoft.com/meet/2847",
+    "score": 9.691262520315845e-08
+  },
+  {
+    "text": "Easy job for students: let us use your bank account to receive client payments. You keep $300 for each transfer. We only need your card and online banking login.",
+    "score": 1.0
+  },
+  {
+    "text": "Your payment didn't go through because your card has expired. You can update it the next time you sign in. Your service will stay active until January 15.",
+    "score": 1.7396731717128156e-12
+  },
+  {
+    "text": "You have new mail from the Canada Revenue Agency in My Account. To read it, go to canada.ca and sign in. This email contains no links and we will not ask for personal information by email.",
+    "score": 3.504246581432702e-15
+  },
+  {
+    "text": "Your appointment at our Finch branch is confirmed for Monday at 10 am. Please bring your passport, study permit and proof of enrolment to open your student account.",
+    "score": 5.419127545405892e-16
+  },
+  {
+    "text": "Your December eStatement is ready. To view it, sign in to online banking from our website or the app. We don't include links in this email for your security.",
+    "score": 7.385834021416993e-13
+  },
+  {
+    "text": "Your textbook order from the US has cleared customs. No duty is owing. Expected delivery is Wednesday.",
+    "score": 9.9997482405689e-09
+  },
+  {
+    "text": "Good news, your order has shipped. It should arrive in 3 to 5 business days. Follow it here: https://www.fedex.com/fedextrack",
+    "score": 8.750214407885757e-13
+  },
+  {
+    "text": "Your refund of $38.50 for the returned jacket has been sent to your original payment method. Please allow up to five business days.",
+    "score": 0.0006379305288370948
+  }
+]
