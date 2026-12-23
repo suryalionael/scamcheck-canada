@@ -14,14 +14,16 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="theme-color" content="#24449c" />
+    <meta name="theme-color" content="#ffe04a" />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <header class="top">
-      <a class="name" href="/">ScamCheck Canada</a>
-      <a href="/how-it-works">How it works</a>
+    <header>
+      <div class="top">
+        <a class="name" href="/">ScamCheck Canada</a>
+        <a href="/how-it-works" aria-current={Astro.url.pathname.startsWith("/how-it-works") ? "page" : undefined}>How it works</a>
+      </div>
     </header>
     <main><slot /></main>
     <footer>
