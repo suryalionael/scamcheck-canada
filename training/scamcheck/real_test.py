@@ -50,9 +50,13 @@ def summarise(rows: pd.DataFrame, model: dict) -> dict:
     }
 
 
+def already_tested(results: dict) -> bool:
+    return bool(results.get("real", {}).get("rates"))
+
+
 if __name__ == "__main__":
     results = json.loads(RESULTS.read_text("utf-8"))
-    if "real" in results:
+    if already_tested(results):
         raise SystemExit("Real messages have already been tested. The test should only be run once.")
     model = json.loads((ROOT / "src/data/model.json").read_text("utf-8"))
     results["real"] = summarise(read_rows(PATH), model)

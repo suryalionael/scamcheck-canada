@@ -52,3 +52,51 @@ test("each sign appears once, in a fixed order, with a reason", () => {
 test("an ordinary chat message has none", () => {
   expect(ids("did you get home ok? dinner was fun, talk tomorrow")).toEqual([]);
 });
+
+test.each([
+  ["https://tdcanadatrust-login.com/verify"], ["https://myrbc-login.com"], ["https://canadarevenue-refund.com"],
+  ["cra-refund.shop"], ["canada-post.live/pay"],
+])("imitation address with no mention of the name: %s", (link) => {
+  expect(ids(`Please confirm your details at ${link} today`)).toContain("lookalike-link");
+});
+
+test.each([
+  "TD Insurance: your policy documents are ready at https://www.tdinsurance.com",
+  "BMO: see your account at https://www.bmoinvestorline.com",
+  "RBC: your points are ready at https://www.avionrewards.com",
+])("the organization's other real sites are fine: %s", (text) => expect(ids(text)).toEqual([]));
+
+test("naming an organization beside another site gets softer wording than an imitation", () => {
+  const [named] = findWarnings("CRA scams are common. Read more at https://www.yorku.ca/safety");
+  const [imitation] = findWarnings("CRA: http://cra-refund.example");
+  expect(named.title).toBe("Check where the link goes");
+  expect(named.reason).toContain("can be genuine");
+  expect(imitation.title).toBe("The link isn't the organization's real address");
+});
+
+test.each([
+  ["gift-card-crypto", "Don't tell the store why you need them, just buy the gift cards and send me the codes"],
+  ["asks-secret", "If this was not you, reply with the one-time code we just sent you"],
+])("an unrelated don't or not doesn't hide %s", (id, text) => expect(ids(text)).toContain(id));
+
+test.each([
+  "We will never call, text or email you to ask for your password or PIN.",
+  "Never share your password, PIN or one-time code.",
+  "The position is part time. The pay is $18.50 an hour.",
+  "You can pay with a gift card at checkout.",
+  "I can hold the room for you until Friday. You pay the deposit when you sign the lease.",
+])("no warning for: %s", (text) => expect(ids(text)).toEqual([]));
+
+test("works in browsers without URL.canParse", () => {
+  const original = URL.canParse;
+  // @ts-expect-error older browsers don't have it
+  URL.canParse = undefined;
+  try { expect(ids("Track it: bit.ly/3xYz")).toContain("short-link"); }
+  finally { URL.canParse = original; }
+});
+
+test("a link followed by thousands of dots stays fast", () => {
+  const start = performance.now();
+  findWarnings(`http://a.com/${".".repeat(45_000)}x`);
+  expect(performance.now() - start).toBeLessThan(200);
+});

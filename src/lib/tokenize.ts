@@ -5,7 +5,7 @@ export type Token = { value: string; start: number; end: number };
 export type Ngram = { value: string; from: number; to: number };
 
 const PATTERN = new RegExp(rules.patterns.map((p) => `(${p.pattern})`).join("|"), "gi");
-const REMOVE = new RegExp(rules.remove, "g");
+const REMOVE = new RegExp(rules.remove, "gu");
 const SPACE = new RegExp(rules.space, "g");
 
 export function cleanText(text: string): string {

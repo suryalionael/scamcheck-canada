@@ -90,3 +90,10 @@ test("has no accessibility problems before or after checking", async ({ page }) 
   await page.getByRole("button", { name: "Rental deposit" }).click();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
+
+test("a long message without a clear answer says so and shows no score", async ({ page }) => {
+  await page.getByLabel(box).fill("Hello and welcome back to campus. We hope you had a good break. See you at lunch on Monday. ".repeat(8));
+  await page.getByRole("button", { name: "Check message" }).click();
+  await expect(page.getByRole("heading", { name: "Too long to judge" })).toBeVisible();
+  await expect(page.getByText("out of 100")).toBeHidden();
+});

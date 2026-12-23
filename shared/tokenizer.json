@@ -1,12 +1,30 @@
 {
-  "remove": "[\\u200b-\\u200d\\ufeff\\u00ad]",
+  "remove": "[\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b-\\u200f\\u202a-\\u202e\\u2060-\\u206f\\u3164\\ufe00-\\ufe0f\\ufeff\\uffa0\udb40\udc00-\udb43\udfff]",
   "space": "[\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]",
   "patterns": [
-    { "token": "emailtoken", "pattern": "(?<![a-z0-9._%+-])[a-z0-9._%+-]{1,64}@[a-z0-9-]{1,63}(?:\\.[a-z0-9-]{1,63})+" },
-    { "token": "urltoken", "pattern": "(?:https?://|www\\.)[^\\s<>\"]+|(?<![a-z0-9@.-])(?:[a-z0-9-]{1,63}\\.){1,8}(?:ca|com|net|org|info|xyz|top|co|uk|ly|link|site|online|app|io|example)(?![a-z0-9-]|\\.[a-z0-9])(?:/[^\\s<>\"]*)?" },
-    { "token": "moneytoken", "pattern": "[$£]\\s?[0-9][0-9,]*(?:\\.[0-9]+)?" },
-    { "token": "phonetoken", "pattern": "(?<![0-9])(?:\\+?1[ .-]?)?(?:\\([0-9]{3}\\)|[0-9]{3})[ .-]?[0-9]{3}[ .-]?[0-9]{4}(?![0-9])" },
-    { "token": "numtoken", "pattern": "[0-9]+(?:[.,][0-9]+)*" },
-    { "token": null, "pattern": "[a-zÀ-ÖØ-öø-ÿ]+(?:'[a-z]+)?" }
+    {
+      "token": "emailtoken",
+      "pattern": "(?<![a-z0-9._%+-])[a-z0-9._%+-]{1,64}@[a-z0-9-]{1,63}(?:\\.[a-z0-9-]{1,63})+"
+    },
+    {
+      "token": "urltoken",
+      "pattern": "(?:https?://|www\\.)[^\\s<>\"]+|(?<![a-z0-9@.-])(?:[a-z0-9-]{1,63}\\.){1,8}(?:ca|com|net|org|info|xyz|top|co|uk|ly|link|site|online|app|io|example)(?![a-z0-9-]|\\.[a-z0-9])(?:/[^\\s<>\"]*)?"
+    },
+    {
+      "token": "moneytoken",
+      "pattern": "[$\u00a3]\\s?[0-9][0-9,]*(?:\\.[0-9]+)?"
+    },
+    {
+      "token": "phonetoken",
+      "pattern": "(?<![0-9])(?:\\+?1[ .-]?)?(?:\\([0-9]{3}\\)|[0-9]{3})[ .-]?[0-9]{3}[ .-]?[0-9]{4}(?![0-9])"
+    },
+    {
+      "token": "numtoken",
+      "pattern": "[0-9]+(?:[.,][0-9]+)*"
+    },
+    {
+      "token": null,
+      "pattern": "[a-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff]+(?:'[a-z]+)?"
+    }
   ]
 }

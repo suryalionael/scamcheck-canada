@@ -9,13 +9,16 @@ const TITLES: Record<Band, string> = {
   unclear: "Unclear",
   low: "Low risk score",
   "not-enough": "Not enough to judge",
+  "too-long": "Too long to judge",
 };
 const ADVICE: Record<Band, string> = {
-  high: "This message looks a lot like known scams.",
+  high: "The words here look a lot like known scams. Some genuine messages score High too, so check with the sender another way before you act.",
   unclear: "The score can't settle this one. Check with the sender another way before you act.",
   low: "This doesn't prove the message is genuine. If it asks for money or information, check with the sender another way.",
   "not-enough": "Paste the whole message, in English if you can.",
+  "too-long": "The score isn't reliable for a message this long. Paste only the part that asks you to do something, and check with the sender another way.",
 };
+const LONG = " This is a long message, so the score is less reliable.";
 const LOW_WITH_WARNING = "The score is low, but this message has warning signs. Check with the sender another way.";
 
 const EXAMPLES: Record<string, string> = {
@@ -73,6 +76,7 @@ export function mountChecker(root: HTMLElement): void {
     result.dataset.band = scored.band;
     title.textContent = TITLES[scored.band];
     find("[data-advice]").textContent = scored.band === "low" && warnings.length ? LOW_WITH_WARNING : ADVICE[scored.band];
+    if (scored.long && scored.score !== null) find("[data-advice]").append(LONG);
     find("[data-scored]").hidden = scored.score === null;
     find("[data-score]").textContent = `${scored.score} out of 100`;
     find("[data-needle]").style.left = `${scored.score ?? 0}%`;

@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from scamcheck.export import to_json
-from scamcheck.real_test import read_rows, summarise
+from scamcheck.real_test import already_tested, read_rows, summarise
 from scamcheck.train import fit
 
 TEXTS = ["claim your refund now please", "claim your prize now please", "see you at lunch today", "lunch at noon then today"]
@@ -37,3 +37,9 @@ def test_errors_name_the_row_not_the_message(tmp_path, line):
     with pytest.raises(ValueError, match="row 3") as error:
         read_rows(path)
     assert "secret" not in str(error.value)
+
+
+def test_a_trial_with_too_few_messages_can_be_repeated():
+    assert not already_tested({})
+    assert not already_tested({"real": summarise(rows(9, 20), MODEL)})
+    assert already_tested({"real": summarise(rows(12, 10), MODEL)})

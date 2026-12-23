@@ -105,3 +105,11 @@ test("a word already listed inside a pair isn't listed again", () => {
   const features: Model["features"] = { "the keys": [5, 1], keys: [4, 1], deposit: [3, 1], a: [1, 1], b: [1, 1] };
   expect(scoreMessage("the keys deposit a b", plain({ low: 0, features })).topWords).toEqual(["the keys", "deposit", "a", "b"]);
 });
+
+test("long messages never score Low, because the total drifts with length", () => {
+  const m = { ...model, low: 0.9999, high: 0.99999 };
+  const words = (n: number) => "claim your refund today " + "word ".repeat(n - 4);
+  expect(scoreMessage(words(80), m)).toMatchObject({ band: "low", long: false });
+  expect(scoreMessage(words(81), m)).toMatchObject({ band: "too-long", score: null, long: true, highlights: [] });
+  expect(scoreMessage(words(81), { ...m, low: 0.01, high: 0.02 })).toMatchObject({ band: "high", long: true });
+});
