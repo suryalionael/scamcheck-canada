@@ -5,7 +5,7 @@
 300 made-up messages: 150 scams and 150 legitimate messages that look similar. They cover taxes,
 jobs, rentals, banks, deliveries, and immigration and tuition.
 
-- Drafted with AI help from official descriptions of common scams. Review by a person is in progress.
+- Drafted with AI help from official descriptions of common scams. The project owner accepted them for training without edits.
   They are not real messages, so results on them may look better than results in real life.
 - `label` is 1 for a scam and 0 for a legitimate message.
 - `family` groups messages about the same scenario, so they stay together when testing.
