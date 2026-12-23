@@ -1,0 +1,12 @@
+[
+  { "text": "Your CRA refund of $412.50 is ready: http://cra-refund.xyz/claim", "tokens": ["your", "cra", "refund", "of", "moneytoken", "is", "ready", "urltoken"] },
+  { "text": "Call 1-416-555-0199 or email help@bank.com", "tokens": ["call", "phonetoken", "or", "email", "emailtoken"] },
+  { "text": "Don’t wait", "tokens": ["don't", "wait"] },
+  { "text": "re\u200bfund", "tokens": ["refund"] },
+  { "text": "Code 482913", "tokens": ["code", "numtoken"] },
+  { "text": "Visit canada.ca/taxes", "tokens": ["visit", "urltoken"] },
+  { "text": "", "tokens": [] },
+  { "text": "See WWW.PRIZE.COM\u00a0now", "tokens": ["see", "urltoken", "now"] },
+  { "text": "Go to canada.ca.refund.example today", "tokens": ["go", "to", "urltoken", "today"] },
+  { "text": "Café is open. OK.", "tokens": ["café", "is", "open", "ok"] }
+]
