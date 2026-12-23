@@ -39,3 +39,11 @@ test("fits a phone and has no accessibility problems", async ({ page }) => {
 test("says which topics the false-alarm rate leaves out", async ({ page }) => {
   await expect(page.getByText(/included none about jobs or banks and money|included none about banks and money or jobs/)).toBeVisible();
 });
+
+test("shows every Canadian test message as a square", async ({ page }) => {
+  const { scam, legit } = results.bands;
+  const scams = page.getByRole("img", { name: `${scam.high} rated High, ${scam.unclear} Unclear, ${scam.low} Low` });
+  const real = page.getByRole("img", { name: `${legit.high} rated High, ${legit.unclear} Unclear, ${legit.low} Low` });
+  await expect(scams.locator("i")).toHaveCount(scam.high + scam.unclear + scam.low);
+  await expect(real.locator("i")).toHaveCount(legit.high + legit.unclear + legit.low);
+});
