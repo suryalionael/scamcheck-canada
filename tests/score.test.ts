@@ -1,4 +1,6 @@
 import { expect, test } from "vitest";
+import cases from "../shared/score-cases.json";
+import trained from "../src/data/model.json";
 import { scoreMessage, type Model } from "../src/lib/score";
 
 const model: Model = {
@@ -64,4 +66,42 @@ test("lists at most five words, strongest first, with readable markers", () => {
 test("words that share a name with built-in properties are ignored", () => {
   expect(scoreMessage("constructor toString valueOf hello", model).raw).toBeGreaterThan(0);
   expect(scoreMessage("constructor hasownproperty valueof tostring", model).band).toBe("not-enough");
+});
+
+test("shown score puts the cut-offs at 33 and 67, whatever the raw values", () => {
+  const text = "claim your refund today";
+  const { raw } = scoreMessage(text, model);
+  expect(scoreMessage(text, { ...model, high: raw }).score).toBe(67);
+  expect(scoreMessage(text, { ...model, low: raw, high: 0.99999 }).score).toBe(33);
+  expect(scoreMessage(text, { ...model, low: raw + 1e-9, high: 0.99999 }).score).toBe(32);
+  expect(scoreMessage(text, { ...model, low: 0.1, high: raw + 1e-9 }).score).toBe(66);
+});
+
+const real = trained as unknown as Model;
+const logit = (p: number) => Math.log(p / (1 - p));
+
+test.each(cases)("browser matches Python: $text", ({ text, score }) => {
+  const { raw } = scoreMessage(text, real);
+  expect(raw).toBeCloseTo(score, 6);
+  // Raw scores crowd near 0 and 1, so compare them stretched out as well.
+  if (Math.abs(logit(score)) < 25) expect(logit(raw)).toBeCloseTo(logit(score), 3);
+});
+
+test("shown score always falls inside its band", () => {
+  for (const { text } of cases) {
+    const { band, score } = scoreMessage(text, real);
+    if (band === "high") expect(score).toBeGreaterThanOrEqual(67);
+    if (band === "unclear") expect(score! >= 33 && score! <= 66).toBe(true);
+    if (band === "low") expect(score).toBeLessThanOrEqual(32);
+  }
+});
+
+test("a low score marks no words, since nothing pushed it up much", () => {
+  const r = scoreMessage("claim your refund today", { ...model, low: 0.9999, high: 0.99999 });
+  expect([r.band, r.highlights, r.topWords]).toEqual(["low", [], []]);
+});
+
+test("a word already listed inside a pair isn't listed again", () => {
+  const features: Model["features"] = { "the keys": [5, 1], keys: [4, 1], deposit: [3, 1], a: [1, 1], b: [1, 1] };
+  expect(scoreMessage("the keys deposit a b", plain({ low: 0, features })).topWords).toEqual(["the keys", "deposit", "a", "b"]);
 });

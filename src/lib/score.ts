@@ -21,7 +21,7 @@ export type Result = {
 };
 
 const MIN_KNOWN_WORDS = 4;
-const MIN_HIGHLIGHT = 0.2; // share of the strongest word's push
+const MIN_HIGHLIGHT = 0.35; // share of the strongest word's push
 const MARKERS = new Set(rules.patterns.flatMap((p) => p.token ?? []));
 const LABELS: Record<string, string> = {
   urltoken: "[link]",
@@ -30,6 +30,17 @@ const LABELS: Record<string, string> = {
   phonetoken: "[phone number]",
   numtoken: "[number]",
 };
+
+const logit = (p: number) => Math.log(p / (1 - p));
+
+/** Raw scores bunch up near 0 and 1, so stretch them: Low ends at 33 and High starts at 67. */
+function shownScore(sum: number, band: Band, model: Model): number {
+  const low = logit(model.low);
+  const place = (sum - low) / (logit(model.high) - low || 1);
+  if (band === "low") return Math.min(32, Math.floor(33 * Math.exp(place)));
+  if (band === "high") return Math.max(67, Math.round(100 - 33 * Math.exp(1 - place)));
+  return Math.min(66, Math.max(33, Math.floor(33 + 34 * place)));
+}
 
 export function scoreMessage(text: string, model: Model): Result {
   const clean = cleanText(text);
@@ -48,12 +59,17 @@ export function scoreMessage(text: string, model: Model): Result {
     total += count * idf * weight;
   }
   const norm = model.normalize ? Math.sqrt(length) || 1 : 1;
-  const raw = 1 / (1 + Math.exp(-(model.bias + total / norm)));
+  const sum = model.bias + total / norm;
+  const raw = 1 / (1 + Math.exp(-sum));
 
   const words = new Set(known.filter((g) => g.from === g.to && !MARKERS.has(g.value)).map((g) => g.value));
   if (words.size < MIN_KNOWN_WORDS) {
     return { clean, band: "not-enough", score: null, raw, highlights: [], topWords: [] };
   }
+
+  const band: Band = raw >= model.high ? "high" : raw < model.low ? "low" : "unclear";
+  const score = shownScore(sum, band, model);
+  if (band === "low") return { clean, band, score, raw, highlights: [], topWords: [] };
 
   const push = (value: string) => model.features[value][0] * model.features[value][1];
   const strongest = known.reduce((max, g) => Math.max(max, push(g.value)), 0);
@@ -75,13 +91,14 @@ export function scoreMessage(text: string, model: Model): Result {
     .map(([value, count]) => ({ value, push: count * push(value) }))
     .filter((w) => w.push > 0)
     .sort((a, b) => b.push - a.push)
+    .filter((w, i, all) => !all.slice(0, i).some((above) => above.value.split(" ").includes(w.value)))
     .slice(0, 5)
     .map((w) => w.value.split(" ").map((word) => LABELS[word] ?? word).join(" "));
 
   return {
     clean,
-    band: raw >= model.high ? "high" : raw < model.low ? "low" : "unclear",
-    score: Math.round(raw * 100),
+    band,
+    score,
     raw,
     highlights: highlights.map(({ start, end, strength }) => ({ start, end, strength })),
     topWords,
