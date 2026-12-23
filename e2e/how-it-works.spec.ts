@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
 const results = JSON.parse(readFileSync("src/data/results.json", "utf8"));
-const percent = (v: number) => `${Math.round(v * 100)}%`;
+const percent = (v: number) => (v > 0 && v < 0.005 ? "under 1%" : `${Math.round(v * 100)}%`);
 
 test.beforeEach(async ({ page }) => { await page.goto("/how-it-works"); });
 

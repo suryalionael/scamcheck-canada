@@ -11,7 +11,7 @@ type Rates = { recall: Rate; fpr: Rate; precision: Rate };
 type Bands = Record<"high" | "unclear" | "low" | "not-enough", number>;
 type Real = { tested: string; scams: number; legit: number; rates: Rates | null; bands: { scam: Bands; legit: Bands } | null };
 
-const percent = (v: number | null) => (v === null ? "–" : `${Math.round(v * 100)}%`);
+const percent = (v: number | null) => (v === null ? "–" : v > 0 && v < 0.005 ? "under 1%" : `${Math.round(v * 100)}%`);
 const range = (r: Rate) => (r.value === null ? "" : `${percent(r.low)} to ${percent(r.high)}, from ${r.n}`);
 const METHODS = [["nb", "Naive Bayes"], ["lr", "Logistic regression"], ["rule", "Simple keyword rule"]] as const;
 const TABLES = [["canadian", "Drafted Canadian messages"], ["uci", "Public text messages"]] as const;
@@ -33,6 +33,7 @@ const signs = (label: string) => {
   const rows = drafts.filter((d) => d.label === label);
   return { hit: rows.filter((d) => findWarnings(cleanText(d.text)).length).length, of: rows.length };
 };
+const missedWithSign = results.missed.filter((m) => findWarnings(cleanText(m.text)).length).length;
 const [okSigns, scamSigns] = [signs("0"), signs("1")];
 ---
 <Base
@@ -115,7 +116,7 @@ const [okSigns, scamSigns] = [signs("0"), signs("1")];
     )}
 
     <h2>What it misses</h2>
-    <p>These are the test scams it did not rate High. Many are polite requests with few typical scam words.</p>
+    <p>These are the test scams it did not rate High. {missedWithSign} of the {results.missed.length} still show a warning sign.</p>
     <ul>
       {results.missed.map((m) => <li>"{m.text}" <em>({TOPICS[m.topic]}, rated {BANDS[m.band]})</em></li>)}
     </ul>
@@ -131,7 +132,7 @@ const [okSigns, scamSigns] = [signs("0"), signs("1")];
     <h2>Where the messages came from</h2>
     <ul>
       <li>
-        <strong>Public text messages.</strong> The SMS Spam Collection by Almeida and Hidalgo (2011), UCI Machine Learning Repository,
+        <strong>Public text messages.</strong> The SMS Spam Collection by Almeida and Hidalgo (2011), UCI Machine Learning Repository,{" "}
         <a href="https://doi.org/10.24432/C5CC84">10.24432/C5CC84</a>, shared under CC BY 4.0. After removing duplicates, we used {train.uci.scam + train.uci.legit} to train and {test.uci.scam + test.uci.legit} to test.
         It's mostly older UK spam and casual chats from Singapore.
       </li>
