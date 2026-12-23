@@ -1,11 +1,13 @@
 # ScamCheck Canada
 
+**Live: https://scamcheck-canada.vercel.app**
+
 Paste a suspicious text or email and get a scam-risk score, with the words behind it marked. It's for
 students and newcomers to Canada, who are often targeted by fake CRA messages, job offers and rental deposits.
 
 Everything runs in your browser. Messages are never sent anywhere.
 
-- [How it works and how well it does](src/pages/how-it-works.astro), including the scams it misses
+- [How it works and how well it does](https://scamcheck-canada.vercel.app/how-it-works), including the scams it misses
 - [Design](docs/superpowers/specs/2026-12-23-scamcheck-canada-design.md) and [build plan](docs/superpowers/plans/2026-12-23-scamcheck-canada.md)
 - [Where the data comes from](data/README.md)
 
@@ -14,11 +16,11 @@ Everything runs in your browser. Messages are never sent anywhere.
 1. `training/` compares logistic regression and Naive Bayes in Python, then exports the better one to `src/data/model.json`.
 2. `src/lib/score.ts` repeats the same sums in the browser. Tests check that both give the same score.
 3. `src/lib/warnings.ts` looks for eight warning signs, which never change the score.
-4. `vercel.json` sets a policy that blocks the page from sending data out.
+4. `vercel.json` sets a policy that blocks the page from connecting to other websites in the background.
 
 ## Run it
 
-You need Node 22 or later. Training also needs [uv](https://docs.astral.sh/uv/).
+You need Node 22.22 or later. Training also needs [uv](https://docs.astral.sh/uv/).
 
 ```bash
 npm install
@@ -35,6 +37,7 @@ Retraining replaces the model and the published results:
 
 ```bash
 uv run --project training python -m scamcheck.train
+uv run --project training python -m scamcheck.overlap
 ```
 
 ## Testing on real messages

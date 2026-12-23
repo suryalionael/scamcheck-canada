@@ -1,0 +1,9 @@
+private
+data/raw
+training
+docs
+e2e
+message-review.md
+.superpowers
+node_modules
+dist
