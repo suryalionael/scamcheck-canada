@@ -45,8 +45,10 @@ test("a very long email is checked within a second", async ({ page }) => {
 test("editing the message removes the old result", async ({ page }) => {
   await page.getByRole("button", { name: "Fake job" }).click();
   await expect(page.getByRole("region", { name: "Result" })).toBeVisible();
-  await page.getByLabel(box).fill("hello");
+  await page.getByRole("button", { name: "Edit message" }).click();
   await expect(page.getByRole("region", { name: "Result" })).toBeHidden();
+  await expect(page.getByLabel(box)).toBeFocused();
+  await expect(page.getByLabel(box)).toHaveValue(/^Congratulations! You are hired/);
 });
 
 test("an empty box asks for a message", async ({ page }) => {
@@ -87,6 +89,7 @@ test("has no sideways scrolling, even with a very long link", async ({ page }) =
 
 test("has no accessibility problems before or after checking", async ({ page }) => {
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.getByRole("button", { name: "Rental deposit" }).click();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
@@ -97,3 +100,45 @@ test("a long message without a clear answer says so and shows no score", async (
   await expect(page.getByRole("heading", { name: "Too long to judge" })).toBeVisible();
   await expect(page.getByText("out of 100")).toBeHidden();
 });
+
+test("the answer takes the place of the form, so the message shows only once", async ({ page }) => {
+  await page.getByRole("button", { name: "CRA refund" }).click();
+  await expect(page.getByLabel(box)).toBeHidden();
+  await expect(page.getByTestId("message")).toBeInViewport();
+  await expect(page.locator("#result-title")).toBeInViewport();
+});
+
+test("checking another message starts with an empty box", async ({ page }) => {
+  await page.getByRole("button", { name: "CRA refund" }).click();
+  await page.getByRole("button", { name: "Check another message" }).click();
+  await expect(page.getByLabel(box)).toBeFocused();
+  await expect(page.getByLabel(box)).toHaveValue("");
+  await expect(page.getByRole("region", { name: "Result" })).toBeHidden();
+});
+
+test("the paste button fills the box", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.evaluate(() => navigator.clipboard.writeText("claim your refund today"));
+  await page.getByRole("button", { name: "Paste" }).click();
+  await expect(page.getByLabel(box)).toHaveValue("claim your refund today");
+});
+
+test("a blocked paste explains what to do instead", async ({ page }) => {
+  await page.evaluate(() => { navigator.clipboard.readText = () => Promise.reject(new Error("blocked")); });
+  await page.getByRole("button", { name: "Paste" }).click();
+  await expect(page.getByText("Your browser didn't allow that. Paste into the box yourself.")).toBeVisible();
+  await expect(page.getByLabel(box)).toBeFocused();
+});
+
+test("help for people who already sent money shows before any check", async ({ page }) => {
+  await expect(page.getByRole("heading", { name: "Already sent money or details?" })).toBeVisible();
+});
+
+for (const [example, band] of [["CRA refund", "high"], ["Real landlord", "low"]]) {
+  test(`has no accessibility problems on a ${band} result`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.getByRole("button", { name: example }).click();
+    await expect(page.locator("body")).toHaveAttribute("data-band", band);
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  });
+}

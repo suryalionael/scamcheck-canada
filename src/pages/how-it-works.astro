@@ -36,18 +36,40 @@ const signs = (label: string) => {
   return { hit: rows.filter((d) => findWarnings(cleanText(d.text)).length).length, of: rows.length };
 };
 const missedWithSign = results.missed.filter((m) => findWarnings(cleanText(m.text)).length).length;
+const squares = [
+  { title: `${scams} made-up scams`, counts: scam },
+  { title: `${genuine} made-up legitimate messages`, counts: legit },
+];
 const [okSigns, scamSigns] = [signs("0"), signs("1")];
 ---
 <Base
   title="How ScamCheck Canada works"
   description="How the scam-risk score is made, how well it did in testing, and the scams it misses."
 >
-  <article class="article">
+  <div class="field page-title">
     <h1>How it works</h1>
     <p class="lead">
       The score comes from a small word model that runs in your browser. In testing it rated {scam.high} of {scams} made-up
       Canadian scams High, so it misses many. Treat it as one clue, not an answer.
     </p>
+  </div>
+
+  <article class="article">
+    <h2>The test in one picture</h2>
+    <p>Each square is one message the model had never seen.</p>
+    <div class="squares">
+      {squares.map(({ title, counts }) => (
+        <figure>
+          <figcaption>{title}</figcaption>
+          <div role="img" aria-label={`${counts.high} rated High, ${counts.unclear} Unclear, ${counts.low} Low`}>
+            {(["high", "unclear", "low"] as const).flatMap((band) => Array.from({ length: counts[band] }, () => <i class={band} />))}
+          </div>
+          <p aria-hidden="true">
+            <span class="high">{counts.high} High</span> <span class="unclear">{counts.unclear} Unclear</span> <span class="low">{counts.low} Low</span>
+          </p>
+        </figure>
+      ))}
+    </div>
 
     <h2>What the score means</h2>
     <p>

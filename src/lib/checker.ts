@@ -55,16 +55,30 @@ export function mountChecker(root: HTMLElement): void {
   const find = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
   const input = find<HTMLTextAreaElement>("#message");
   const problem = find("#problem");
+  const compose = find("[data-compose]");
   const result = find("[data-result]");
   const title = find("#result-title");
 
-  function clear() {
+  function edit() {
     result.hidden = true;
+    compose.hidden = false;
+    delete root.dataset.band;
     problem.textContent = "";
+    input.focus();
+  }
+
+  async function paste() {
+    problem.textContent = "";
+    try {
+      input.value = await navigator.clipboard.readText();
+    } catch {
+      problem.textContent = "Your browser didn't allow that. Paste into the box yourself.";
+    }
+    input.focus();
   }
 
   function check() {
-    clear();
+    problem.textContent = "";
     if (!input.value.trim()) {
       problem.textContent = "Paste a message first.";
       input.focus();
@@ -73,7 +87,7 @@ export function mountChecker(root: HTMLElement): void {
     const scored = scoreMessage(input.value, model);
     const warnings = findWarnings(scored.clean);
 
-    result.dataset.band = scored.band;
+    root.dataset.band = scored.band;
     title.textContent = TITLES[scored.band];
     find("[data-advice]").textContent = scored.band === "low" && warnings.length ? LOW_WITH_WARNING : ADVICE[scored.band];
     if (scored.long && scored.score !== null) find("[data-advice]").append(LONG);
@@ -84,18 +98,24 @@ export function mountChecker(root: HTMLElement): void {
     find("[data-warnings]").hidden = warnings.length === 0;
     find(".warnings").replaceChildren(...warnings.map(warningItem));
     find("[data-message]").replaceChildren(markedMessage(scored));
-    find("[data-words]").textContent = scored.topWords.length
-      ? `Raised the score most: ${scored.topWords.join(", ")}.`
-      : "";
+    find("[data-key]").hidden = scored.highlights.length === 0;
     find("[data-caution]").hidden = scored.band !== "high" && warnings.length === 0;
 
+    compose.hidden = true;
     result.hidden = false;
     title.focus({ preventScroll: true });
-    result.scrollIntoView({ block: "start" });
+    window.scrollTo(0, 0);
   }
 
   find("[data-check]").addEventListener("click", check);
-  input.addEventListener("input", clear);
+  find("[data-edit]").addEventListener("click", edit);
+  find("[data-another]").addEventListener("click", () => {
+    input.value = "";
+    edit();
+  });
+  find("[data-paste]").addEventListener("click", paste);
+  find("[data-paste]").hidden = !navigator.clipboard?.readText;
+  input.addEventListener("input", () => { problem.textContent = ""; });
   for (const button of root.querySelectorAll<HTMLButtonElement>("[data-example]")) {
     button.addEventListener("click", () => {
       input.value = EXAMPLES[button.dataset.example!];
