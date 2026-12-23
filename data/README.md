@@ -11,7 +11,7 @@ jobs, rentals, banks, deliveries, and immigration and tuition.
 - `family` groups messages about the same scenario, so they stay together when testing.
 - `source_url` is the closest official page describing that type of scam.
 - Names are invented. Phone numbers use the 555-01XX range reserved for fiction, and scam links use
-  `.example` addresses that can't be registered. Some legitimate messages link to real organisations.
+  `.example` addresses that can't be registered. Some legitimate messages link to real organizations.
 
 ## Public dataset
 

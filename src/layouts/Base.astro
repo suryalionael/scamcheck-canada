@@ -1,0 +1,32 @@
+---
+import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+import "../styles/global.css";
+
+const { title, description } = Astro.props;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#24449c" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="name" href="/">ScamCheck Canada</a>
+      <a href="/how-it-works">How it works</a>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <p>ScamCheck Canada is an independent student project. It is not a government service.</p>
+      <p><a href="https://github.com/suryalionael/scamcheck-canada">Code and data on GitHub</a></p>
+    </footer>
+  </body>
+</html>

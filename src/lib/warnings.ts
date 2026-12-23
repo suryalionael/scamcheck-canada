@@ -45,13 +45,13 @@ const CHECKS: (Warning & { found: (clean: string) => boolean })[] = [
   {
     id: "gift-card-crypto",
     title: "Asks for gift cards or cryptocurrency",
-    reason: "Real organisations don't take payment this way, and the money is very hard to get back.",
+    reason: "Real organizations don't take payment this way, and the money is very hard to get back.",
     found: (c) => asks(c, /\b(buy|pay|purchase|send|accepts?|deposit|top up|worth|cost|with)\b/i,
       /\b(gift|prepaid|google play|steam|itunes)\b.{0,12}\bcards?\b|\b(bitcoin|btc|usdt|crypto|cryptocurrency)\b/i),
   },
   {
     id: "lookalike-link",
-    title: "The link isn't the organisation's real address",
+    title: "The link isn't the organization's real address",
     reason: "It uses a well-known name but opens a different website.",
     found: (c) => links(c).some((url) => isLookalike(url, c)),
   },

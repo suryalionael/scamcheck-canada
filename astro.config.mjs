@@ -1,3 +1,8 @@
 import { defineConfig } from "astro/config";
 
-export default defineConfig({ output: "static" });
+export default defineConfig({
+  output: "static",
+  // Separate files only: the privacy policy in vercel.json blocks inline scripts and styles.
+  build: { inlineStylesheets: "never" },
+  vite: { build: { assetsInlineLimit: 0 } },
+});

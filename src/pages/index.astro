@@ -1,0 +1,85 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base
+  title="ScamCheck Canada: check a suspicious message"
+  description="Paste a suspicious text or email to get a scam-risk score and see the words behind it. Your message stays on your device."
+>
+  <div class="envelope">
+    <section class="letter" data-checker>
+      <h1>Got a message that feels off?</h1>
+      <p class="lead">Paste it here to see how much it looks like a scam, and what to do next.</p>
+
+      <label for="message">Suspicious message</label>
+      <textarea id="message" rows="6" aria-describedby="privacy problem" spellcheck="false" autocomplete="off"></textarea>
+      <p id="problem" class="problem" role="status"></p>
+
+      <div class="actions">
+        <button type="button" class="check" data-check disabled>Check message</button>
+        <p id="privacy">Your message stays on this device.</p>
+      </div>
+      <p data-loading>Loading the checker. If this note stays here, refresh the page.</p>
+
+      <div class="examples">
+        <p id="examples">Or try an example</p>
+        <div role="group" aria-labelledby="examples">
+          <button type="button" data-example="cra" disabled>CRA refund</button>
+          <button type="button" data-example="job" disabled>Fake job</button>
+          <button type="button" data-example="rental" disabled>Rental deposit</button>
+          <button type="button" data-example="real" disabled>Real landlord</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="result" aria-label="Result" data-result hidden>
+    <div class="verdict">
+      <h2 id="result-title" tabindex="-1"></h2>
+      <div data-scored>
+        <p class="score" data-score></p>
+        <div class="scale" aria-hidden="true">
+          <span class="needle" data-needle></span>
+          <span>Low</span><span>Unclear</span><span>High</span>
+        </div>
+      </div>
+      <p class="advice" data-advice></p>
+    </div>
+
+    <div class="columns">
+      <div>
+        <div data-warnings>
+          <h3>Warning signs</h3>
+          <ul class="warnings"></ul>
+          <p class="note">These are checked separately and don't change the score.</p>
+        </div>
+        <h3>The message</h3>
+        <blockquote data-testid="message" data-message></blockquote>
+        <p class="note" data-words></p>
+      </div>
+
+      <div class="next">
+        <h3>What to do next</h3>
+        <ol>
+          <li data-caution>Don't reply, open links or call numbers in the message.</li>
+          <li>
+            Contact the sender another way. Use a number or website you look up yourself.
+            For tax messages, see <a href="https://www.canada.ca/en/revenue-agency/corporate/scams-fraud/recognize-scam.html">when the CRA contacts people</a>.
+          </li>
+          <li>
+            If it looks like a scam, forward the text to <strong>7726</strong>.{" "}
+            <a href="https://reportcyberandfraud.canada.ca/">Report it to the Canadian Anti-Fraud Centre</a> online, or call <a class="phone" href="tel:+18884958501">1-888-495-8501</a>.
+          </li>
+        </ol>
+        <div class="already">
+          <h3>Already sent money or details?</h3>
+          <p>Call your bank first, using the number on your card. Then contact your local police and report it to the Canadian Anti-Fraud Centre.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { mountChecker } from "../lib/checker";
+  mountChecker(document.body);
+</script>
