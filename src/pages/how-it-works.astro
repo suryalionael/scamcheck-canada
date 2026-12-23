@@ -1,0 +1,155 @@
+---
+import { parse } from "csv-parse/sync";
+import csv from "../../data/canadian.csv?raw";
+import results from "../data/results.json";
+import Base from "../layouts/Base.astro";
+import { cleanText } from "../lib/tokenize";
+import { findWarnings } from "../lib/warnings";
+
+type Rate = { value: number | null; low: number | null; high: number | null; n: number };
+type Rates = { recall: Rate; fpr: Rate; precision: Rate };
+type Bands = Record<"high" | "unclear" | "low" | "not-enough", number>;
+type Real = { tested: string; scams: number; legit: number; rates: Rates | null; bands: { scam: Bands; legit: Bands } | null };
+
+const percent = (v: number | null) => (v === null ? "–" : `${Math.round(v * 100)}%`);
+const range = (r: Rate) => (r.value === null ? "" : `${percent(r.low)} to ${percent(r.high)}, from ${r.n}`);
+const METHODS = [["nb", "Naive Bayes"], ["lr", "Logistic regression"], ["rule", "Simple keyword rule"]] as const;
+const TABLES = [["canadian", "Drafted Canadian messages"], ["uci", "Public text messages"]] as const;
+const TOPICS: Record<string, string> = {
+  cra: "Taxes and government", jobs: "Jobs", rentals: "Rentals", banks: "Banks and money",
+  delivery: "Deliveries and bills", "immigration-tuition": "Immigration and tuition",
+};
+const BANDS: Record<string, string> = { unclear: "Unclear", low: "Low", "not-enough": "Not enough to judge" };
+
+const real = (results as unknown as { real?: Real }).real;
+const { scam, legit } = results.bands;
+const { train, test } = results.rows;
+const scams = test.canadian.scam;
+const genuine = test.canadian.legit;
+const chosen = METHODS.find(([kind]) => kind === results.chosen)![1];
+
+const drafts: { text: string; label: string }[] = parse(csv, { columns: true });
+const signs = (label: string) => {
+  const rows = drafts.filter((d) => d.label === label);
+  return { hit: rows.filter((d) => findWarnings(cleanText(d.text)).length).length, of: rows.length };
+};
+const [okSigns, scamSigns] = [signs("0"), signs("1")];
+---
+<Base
+  title="How ScamCheck Canada works"
+  description="How the scam-risk score is made, how well it did in testing, and the scams it misses."
+>
+  <article class="article">
+    <h1>How it works</h1>
+    <p class="lead">
+      The score comes from a small word model that runs in your browser. In testing it rated {scam.high} of {scams} made-up
+      Canadian scams High, so it misses many. Treat it as one clue, not an answer.
+    </p>
+
+    <h2>What the score means</h2>
+    <p>
+      The model learned which words and word pairs appear more often in scams. It adds up the ones it finds in your message
+      and shows the ones that raised the score most. The number is a risk score from 0 to 100. It isn't the chance that a message is a scam.
+    </p>
+    <ul>
+      <li><strong>High (67 or more):</strong> set so that about 5% of legitimate Canadian messages would land here by mistake.</li>
+      <li><strong>Unclear (33 to 66):</strong> the words don't settle it.</li>
+      <li><strong>Low (under 33):</strong> set so that about 5% of Canadian scams would still land here.</li>
+      <li><strong>Not enough to judge:</strong> the model knows fewer than four of the words.</li>
+    </ul>
+    <p>
+      Warning signs, such as a link that imitates the CRA, come from eight fixed checks and never change the score.
+      At least one appeared on {scamSigns.hit} of our {scamSigns.of} drafted scams and {okSigns.hit} of {okSigns.of} legitimate drafts.
+      The same author wrote the checks and the drafts, so expect worse on real messages.
+    </p>
+
+    <h2>How well it did</h2>
+    <p>
+      We compared two models and picked {chosen}, which caught more Canadian scams at the same false-alarm limit.
+      Then we tested once on messages kept aside from the start. The smaller figures show the likely range, because the test sets are small.
+    </p>
+    {TABLES.map(([set, name]) => (
+      <div class="table" role="region" aria-label={`${name}, results`} tabindex="0">
+        <table>
+          <caption>{name}</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Scams rated High</th><th scope="col">Legitimate rated High</th><th scope="col">High ratings that were scams</th></tr></thead>
+          <tbody>
+            {METHODS.map(([kind, label]) => {
+              const r = results.sets[set][kind] as Rates;
+              return (
+                <tr>
+                  <th scope="row">{label}{kind === results.chosen && " (used here)"}</th>
+                  {[r.recall, r.fpr, r.precision].map((rate) => <td>{percent(rate.value)}<small>{range(rate)}</small></td>)}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    ))}
+    <p>
+      The simple rule flags a message that has a link or phone number plus a word like "urgent" or "refund".
+      It shows whether the model is worth having.
+    </p>
+    <p>
+      Of the {scams} Canadian scams, {scam.high} were rated High, {scam.unclear} Unclear and {scam.low} Low.
+      Of the {genuine} legitimate Canadian messages, {legit.high} rated High, {legit.unclear} Unclear and {legit.low} Low.
+      An Unclear result is common, even for genuine messages.
+    </p>
+
+    <h3>Real messages</h3>
+    {!real && (
+      <p class="status">
+        <strong>Not yet tested on real messages.</strong> The Canadian results above come from made-up messages, and real ones may be harder.
+      </p>
+    )}
+    {real && !real.rates && (
+      <p class="status">We tried {real.scams} real scams and {real.legit} real legitimate messages. That's too few to give a fair rate.</p>
+    )}
+    {real?.rates && real.bands && (
+      <p class="status">
+        On {real.scams} real scams and {real.legit} real legitimate messages, it rated {percent(real.rates.recall.value)} of scams High
+        (likely range {percent(real.rates.recall.low)} to {percent(real.rates.recall.high)}) and {percent(real.rates.fpr.value)} of legitimate messages High
+        (likely range {percent(real.rates.fpr.low)} to {percent(real.rates.fpr.high)}). {real.bands.scam.low} scams were rated Low.
+      </p>
+    )}
+
+    <h2>What it misses</h2>
+    <p>These are the test scams it did not rate High. Many are polite requests with few typical scam words.</p>
+    <ul>
+      {results.missed.map((m) => <li>"{m.text}" <em>({TOPICS[m.topic]}, rated {BANDS[m.band]})</em></li>)}
+    </ul>
+    <p>It's also likely to struggle with:</p>
+    <ul>
+      <li>friendly first messages that don't ask for anything yet</li>
+      <li>text inside images or QR codes</li>
+      <li>languages other than English</li>
+      <li>long emails, because it learned mostly from short messages</li>
+      <li>new kinds of scams</li>
+    </ul>
+
+    <h2>Where the messages came from</h2>
+    <ul>
+      <li>
+        <strong>Public text messages.</strong> The SMS Spam Collection by Almeida and Hidalgo (2011), UCI Machine Learning Repository,
+        <a href="https://doi.org/10.24432/C5CC84">10.24432/C5CC84</a>, shared under CC BY 4.0. After removing duplicates, we used {train.uci.scam + train.uci.legit} to train and {test.uci.scam + test.uci.legit} to test.
+        It's mostly older UK spam and casual chats from Singapore.
+      </li>
+      <li>
+        <strong>Drafted Canadian messages.</strong> {drafts.length} messages, half scams and half legitimate, written with AI help from
+        official descriptions of common scams. We used {train.canadian.scam + train.canadian.legit} to train and {scams + genuine} to test.
+        They aren't real messages, so these results may look better than real life.
+      </li>
+    </ul>
+    <p>
+      In the Canadian test set, some topics had more scams than others, because messages about the same scenario stay together.
+      Banks had {results.topics.banks.scams} of the {scams} scams and deliveries had {results.topics.delivery.scams === 0 ? "none" : results.topics.delivery.scams}.
+    </p>
+
+    <h2>Your privacy</h2>
+    <p>
+      The model arrives with the page, so checking a message needs no connection. The site also tells your browser to block the page from sending data out.
+      There are no cookies or analytics, and nothing you paste is saved. Our host, Vercel, can see that someone visited, but not what they pasted.
+    </p>
+  </article>
+</Base>
